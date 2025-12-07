@@ -18,7 +18,6 @@ import base64
 from src.core import dictionaries
 import src.core.minifakedns
 import io
-import trace
 
 # python 2 and 3 compatibility
 try:
@@ -592,7 +591,6 @@ def site_cloner(website, exportpath, *args):
 
     except:
         debug_msg("setcore", "importing 'src.webattack.web_clone.cloner'", 1)
-        import cloner
 
     # copy the file to a new folder
     print_status("Site has been successfully cloned and is: " + exportpath)
@@ -635,7 +633,6 @@ def start_web_server(directory):
 def start_web_server_unthreaded(directory):
     try:
         # import the threading, socketserver, and simplehttpserver
-        import thread
         import socketserver
         import http.server
         # create the httpd handler for the simplehttpserver
@@ -758,7 +755,6 @@ def teensy_pde_generator(attack_method):
     # binary2teensy method
     if attack_method == "binary2teensy":
         # specify the filename
-        import src.teensy.binary2teensy
         teensy_string = (
             "Successfully generated Teensy HID Attack Vector under %s/reports/binary2teensy.ino" % (userconfigpath))
 
@@ -794,7 +790,7 @@ def log(error):
             filewrite.write("ERROR: " + date_time() + ": " + error + "\n")
             # close the file
             filewrite.close()
-    except IOError as err:
+    except IOError:
         pass
 #
 # upx encoding and modify binary
@@ -1496,7 +1492,7 @@ def generate_powershell_alphanumeric_payload(payload, ipaddr, port, payload2):
     try:
 
         # if not "reverse_http" in payload or not "reverse_https" in payload:
-        if not "http" in payload:
+        if "http" not in payload:
             shellcode = shellcode_replace(ipaddr, port, shellcode).rstrip()
         # sub in \x for 0x
         shellcode = re.sub("\\\\x", "0x", shellcode)
