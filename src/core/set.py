@@ -7,7 +7,6 @@
 #
 import shutil
 import os
-import time
 import re
 import sys
 import socket
@@ -372,7 +371,7 @@ this is how networking works.
                         try:
                             module_reload(template)
                         except:
-                            import template
+                            pass
 
                         # grab browser exploit selection
                         if attack_vector == "browser":
@@ -616,7 +615,7 @@ this is how networking works.
                                 try:
                                     module_reload(multiattack)
                                 except:
-                                    import multiattack
+                                    pass
 
                             # if we arent using credential harvester or
                             # tabnabbing
@@ -950,7 +949,7 @@ this is how networking works.
                         try:
                             module_reload(create_payloads)
                         except:
-                            import create_payloads
+                            pass
                 if yes_or_no == "NO":
                     filewrite.close()
                 # need these default files for web server load
@@ -967,7 +966,7 @@ this is how networking works.
                     try:
                         module_reload(teensy)
                     except:
-                        import teensy
+                        pass
                 if teensy_menu_choice == "7":
                     debug_msg(me, "importing 'src.teensy.binary2teensy'", 1)
                     import src.teensy.binary2teensy
@@ -1103,7 +1102,7 @@ this is how networking works.
                                 try:
                                     module_reload(wifiattack)
                                 except:
-                                    import wifiattack
+                                    pass
 
                             # if we want to stop the wifi attack
                             if wireless_menu_choice == "2":
@@ -1113,7 +1112,7 @@ this is how networking works.
                                 try:
                                     module_reload(stop_wifiattack)
                                 except:
-                                    import stop_wifiattack
+                                    pass
 
                             # if we want to return to the main menu
                             if wireless_menu_choice == "99":
@@ -1174,7 +1173,7 @@ and send the QRCode via a mailer.
             try:
                 module_reload(module_handler)
             except:
-                import module_handler
+                pass
 
         # Main Menu choice 99: Exit the Social-Engineer Toolkit
         if main_menu_choice == '99':
